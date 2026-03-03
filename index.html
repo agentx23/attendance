@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendFlow Pro | Smart Attendance System</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Inter for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        /* Remove Windows Activation watermark */
+        body::before {
+            display: none;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: radial-gradient(circle at 10% 20%, rgba(90, 92, 234, 0.2) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 80%, rgba(234, 90, 172, 0.2) 0%, transparent 30%),
+                        #0f172a;
+        }
+
+        .login-form {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo i {
+            font-size: 48px;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .logo h2 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: #64748b;
+            font-size: 18px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #f1f5f9;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #818cf8;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(129, 140, 248, 0.3);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            display: none;
+        }
+
+        .demo-credentials {
+            margin-top: 32px;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            border: 1px solid #334155;
+        }
+
+        .demo-credentials p {
+            margin: 8px 0;
+            color: #94a3b8;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-credentials i {
+            color: #818cf8;
+            width: 20px;
+        }
+
+        .demo-credentials strong {
+            color: #e2e8f0;
+        }
+
+        /* Dashboard Common */
+        .dashboard {
+            background: #0f172a;
+            min-height: 100vh;
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .dashboard header {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title i {
+            font-size: 28px;
+            color: #818cf8;
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1px solid #334155;
+        }
+
+        .user-badge i {
+            color: #818cf8;
+            font-size: 18px;
+        }
+
+        .user-badge span {
+            color: #f1f5f9;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .dashboard-content {
+            display: flex;
+            height: calc(100vh - 73px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-right: 1px solid #334155;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h3 {
+            color: #94a3b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .class-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .class-item {
+            padding: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .class-item:hover {
+            background: rgba(129, 140, 248, 0.1);
+            border-color: #818cf8;
+            transform: translateX(5px);
+        }
+
+        .class-item.selected {
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.2), rgba(192, 132, 252, 0.2));
+            border-color: #818cf8;
+        }
+
+        .class-code {
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+
+        .class-name {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            background: #0f172a;
+        }
+
+        .class-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .class-header h2 {
+            color: #f1f5f9;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .class-header h2 small {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 400;
+            margin-left: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(129, 140, 248, 0.4);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Session Area - FIXED SPACING */
+        .session-area {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .qr-card {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #334155;
+        }
+
+        .qr-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .qr-header i {
+            font-size: 24px;
+            color: #818cf8;
+            background: rgba(129, 140, 248, 0.1);
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        .qr-header h3 {
+            color: #f1f5f9;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .qr-container {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+        }
+
+        .qr-display {
+            text-align: center;
+        }
+
+        .qr-code-sim {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .qr-code-sim i {
+            font-size: 120px;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .qr-code-sim .session-details {
+            margin-top: 12px;
+            font-family: monospace;
+            font-size: 12px;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #1e293b;
+        }
+
+        .qr-code-sim .session-details div {
+            margin: 2px 0;
+        }
+
+        .qr-placeholder {
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .qr-placeholder i {
+            font-size: 48px;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+
+        .session-info {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #94a3b8;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-value {
+            color: #f1f5f9;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .expiry-badge {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Attendance Card - FIXED */
+        .attendance-card {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #334155;
+        }
+
+        .attendance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .attendance-header h3 {
+            color: #f1f5f9;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .count-badge {
+            background: rgba(129, 140, 248, 0.2);
+            color: #818cf8;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Table - FIXED */
+        .table-container {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .attendance-table th {
+            text-align: left;
+            padding: 16px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #94a3b8;
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .attendance-table td {
+            padding: 16px;
+            border-bottom: 1px solid #334155;
+            color: #f1f5f9;
+            font-size: 14px;
+        }
+
+        .attendance-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .attendance-table tr:hover td {
+            background: rgba(129, 140, 248, 0.05);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge.success {
+            background: rgba(34, 197, 94, 0.1);
+            color: #4ade80;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+
+        .no-data i {
+            font-size: 48px;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .session-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #334155;
+            }
+            
+            .class-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-form">
+            <div class="logo">
+                <i class="fas fa-qrcode"></i>
+                <h2>AttendFlow Pro</h2>
+                <p>Smart Attendance System</p>
+            </div>
+            
+            <div id="loginError" class="error-message">
+                <i class="fas fa-exclamation-circle"></i> Invalid credentials
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Username</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Enter username" value="teacher1">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Enter password" value="teacher123">
+                </div>
+            </div>
+            
+            <button onclick="login()" class="login-btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+            
+            <div class="demo-credentials">
+                <p><i class="fas fa-crown"></i> <strong>Admin:</strong> admin / admin123</p>
+                <p><i class="fas fa-chalkboard-teacher"></i> <strong>Teacher:</strong> teacher1 / teacher123</p>
+                <p><i class="fas fa-user-graduate"></i> <strong>Student:</strong> student1 / student123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacherDashboard" class="dashboard">
+        <header>
+            <div class="header-title">
+                <i class="fas fa-qrcode"></i>
+                <h1>AttendFlow Pro · Teacher Portal</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-badge">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span id="teacherName">John Teacher</span>
+                </div>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-book-open"></i> MY CLASSES</h3>
+                </div>
+                <ul class="class-list" id="teacherClassList">
+                    <li class="class-item selected" onclick="selectTeacherClass('CS101', 'CS101 - Programming Fundamentals', this)">
+                        <div class="class-code">CS101</div>
+                        <div class="class-name">Programming Fundamentals</div>
+                    </li>
+                    <li class="class-item" onclick="selectTeacherClass('CS102', 'CS102 - Data Structures', this)">
+                        <div class="class-code">CS102</div>
+                        <div class="class-name">Data Structures</div>
+                    </li>
+                    <li class="class-item" onclick="selectTeacherClass('CS201', 'CS201 - Algorithms', this)">
+                        <div class="class-code">CS201</div>
+                        <div class="class-name">Algorithms & Complexity</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <div class="class-header">
+                    <h2 id="teacherSelectedClass">CS101 - Programming Fundamentals <small>Spring 2024</small></h2>
+                    <div>
+                        <button onclick="startTeacherSession()" class="btn btn-primary" id="teacherStartBtn">
+                            <i class="fas fa-play"></i> Start Session
+                        </button>
+                        <button onclick="closeTeacherSession()" class="btn btn-danger" id="teacherCloseBtn" style="display: none;">
+                            <i class="fas fa-stop"></i> End Session
+                        </button>
+                    </div>
+                </div>
+
+                <div id="teacherSessionArea" style="display: none;">
+                    <div class="session-area">
+                        <!-- QR Code Card -->
+                        <div class="qr-card">
+                            <div class="qr-header">
+                                <i class="fas fa-qrcode"></i>
+                                <h3>Attendance QR Code</h3>
+                            </div>
+                            <div class="qr-container" id="teacherQrContainer">
+                                <div id="teacherQrDisplay" class="qr-placeholder">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>Click "Start Session" to generate QR code</p>
+                                </div>
+                            </div>
+                            
+                            <div class="session-info">
+                                <div class="info-row">
+                                    <span class="info-label"><i class="fas fa-clock"></i> Expires</span>
+                                    <span class="info-value expiry-badge" id="teacherExpiryInfo">—</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"><i class="fas fa-fingerprint"></i> Session ID</span>
+                                    <span class="info-value" id="teacherSessionId">—</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Attendance Card -->
+                        <div class="attendance-card">
+                            <div class="attendance-header">
+                                <h3><i class="fas fa-users"></i> Live Attendance</h3>
+                                <span class="count-badge" id="teacherAttendanceCount">0</span>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table class="attendance-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Time</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="teacherAttendanceBody">
+                                        <tr>
+                                            <td colspan="4" class="no-data">
+                                                <i class="fas fa-user-clock"></i>
+                                                <p>Waiting for students to scan...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard (minimal for testing) -->
+    <div id="studentDashboard" class="dashboard">
+        <header>
+            <div class="header-title">
+                <i class="fas fa-qrcode"></i>
+                <h1>AttendFlow Pro · Student Portal</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-badge">
+                    <i class="fas fa-user-graduate"></i>
+                    <span id="studentName">Jane Student</span>
+                </div>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+        <div class="dashboard-content">
+            <div class="main-content">
+                <h2 style="color: #f1f5f9;">Student Dashboard</h2>
+                <p style="color: #94a3b8;">Scan QR code to mark attendance</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let currentTeacherClass = 'CS101';
+        let currentTeacherSession = null;
+        let teacherAttendanceInterval = null;
+        let teacherMockAttendance = [];
+
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const loginError = document.getElementById('loginError');
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+            loginError.style.display = 'none';
+
+            setTimeout(() => {
+                if (username === 'teacher1' && password === 'teacher123') {
+                    currentUser = { name: 'John Teacher', role: 'teacher' };
+                    showTeacherDashboard();
+                } else if (username === 'student1' && password === 'student123') {
+                    currentUser = { name: 'Jane Student', role: 'student' };
+                    showStudentDashboard();
+                } else if (username === 'admin' && password === 'admin123') {
+                    alert('Admin dashboard would show here');
+                } else {
+                    loginError.style.display = 'block';
+                }
+                
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+            }, 1000);
+        }
+
+        function showTeacherDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('teacherDashboard').classList.add('active');
+            document.getElementById('teacherName').textContent = currentUser.name;
+        }
+
+        function showStudentDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('studentDashboard').classList.add('active');
+            document.getElementById('studentName').textContent = currentUser.name;
+        }
+
+        function logout() {
+            if (teacherAttendanceInterval) {
+                clearInterval(teacherAttendanceInterval);
+                teacherAttendanceInterval = null;
+            }
+            
+            currentTeacherSession = null;
+            teacherMockAttendance = [];
+            
+            document.getElementById('teacherDashboard').classList.remove('active');
+            document.getElementById('studentDashboard').classList.remove('active');
+            document.getElementById('loginPage').style.display = 'flex';
+        }
+
+        // Teacher functions
+        function selectTeacherClass(classId, className, element) {
+            currentTeacherClass = classId;
+            
+            document.querySelectorAll('#teacherClassList li').forEach(li => {
+                li.classList.remove('selected');
+            });
+            
+            element.classList.add('selected');
+            document.getElementById('teacherSelectedClass').innerHTML = `${className} <small>Spring 2024</small>`;
+            
+            if (currentTeacherSession) {
+                closeTeacherSession();
+            }
+        }
+
+        function startTeacherSession() {
+            const sessionId = 'SESS_' + Math.random().toString(36).substring(2, 10).toUpperCase();
+            const expiryTime = new Date(Date.now() + 5 * 60000);
+            
+            currentTeacherSession = {
+                id: sessionId,
+                classId: currentTeacherClass,
+                expiry: expiryTime
+            };
+            
+            // Fixed QR display with proper spacing
+            document.getElementById('teacherQrDisplay').innerHTML = `
+                <div class="qr-code-sim">
+                    <i class="fas fa-qrcode"></i>
+                    <div class="session-details">
+                        <div><strong>${sessionId}</strong></div>
+                        <div style="color: #666;">${currentTeacherClass}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('teacherExpiryInfo').textContent = `Expires at ${expiryTime.toLocaleTimeString()}`;
+            document.getElementById('teacherSessionId').textContent = sessionId;
+            
+            document.getElementById('teacherSessionArea').style.display = 'block';
+            document.getElementById('teacherStartBtn').style.display = 'none';
+            document.getElementById('teacherCloseBtn').style.display = 'inline-block';
+            
+            // Reset and start simulation
+            teacherMockAttendance = [];
+            updateTeacherAttendanceTable();
+            startTeacherAttendanceSimulation();
+        }
+
+        function closeTeacherSession() {
+            if (teacherAttendanceInterval) {
+                clearInterval(teacherAttendanceInterval);
+                teacherAttendanceInterval = null;
+            }
+            
+            currentTeacherSession = null;
+            teacherMockAttendance = [];
+            
+            document.getElementById('teacherSessionArea').style.display = 'none';
+            document.getElementById('teacherStartBtn').style.display = 'inline-block';
+            document.getElementById('teacherCloseBtn').style.display = 'none';
+            document.getElementById('teacherQrDisplay').innerHTML = `
+                <div class="qr-placeholder">
+                    <i class="fas fa-qrcode"></i>
+                    <p>Click "Start Session" to generate QR code</p>
+                </div>
+            `;
+            document.getElementById('teacherExpiryInfo').textContent = '—';
+            document.getElementById('teacherSessionId').textContent = '—';
+        }
+
+        function startTeacherAttendanceSimulation() {
+            const students = [
+                { id: 'STU001', name: 'Alice Johnson' },
+                { id: 'STU002', name: 'Bob Smith' },
+                { id: 'STU003', name: 'Charlie Brown' },
+                { id: 'STU004', name: 'Diana Prince' },
+                { id: 'STU005', name: 'Evan Wright' }
+            ];
+            
+            let index = 0;
+            
+            teacherAttendanceInterval = setInterval(() => {
+                if (index < students.length && currentTeacherSession) {
+                    const student = students[index];
+                    const now = new Date();
+                    
+                    teacherMockAttendance.push({
+                        student_number: student.id,
+                        full_name: student.name,
+                        scan_time: now.toLocaleTimeString()
+                    });
+                    
+                    updateTeacherAttendanceTable();
+                    index++;
+                }
+            }, 3000);
+        }
+
+        function updateTeacherAttendanceTable() {
+            const tbody = document.getElementById('teacherAttendanceBody');
+            document.getElementById('teacherAttendanceCount').textContent = teacherMockAttendance.length;
+            
+            if (teacherMockAttendance.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="no-data">
+                            <i class="fas fa-user-clock"></i>
+                            <p>Waiting for students to scan...</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            teacherMockAttendance.forEach(record => {
+                html += `
+                    <tr>
+                        <td>${record.student_number}</td>
+                        <td>${record.full_name}</td>
+                        <td>${record.scan_time}</td>
+                        <td><span class="badge success"><i class="fas fa-check-circle"></i> Present</span></td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+
+        // Enter key for login
+        document.getElementById('username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+        
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loginPage').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>

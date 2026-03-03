@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+        }
+        
+        .credentials {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        .error {
+            color: red;
+            margin: 10px 0;
+            padding: 10px;
+            background: #ffe6e6;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .dashboard {
+            display: none;
+            text-align: left;
+        }
+        
+        .dashboard.active {
+            display: block;
+        }
+        
+        .welcome {
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .logout {
+            background: #dc3545;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="container">
+        <h1>📚 Attendance System</h1>
+        <p>Please login to continue</p>
+        
+        <div id="errorMessage" class="error"></div>
+        
+        <input type="text" id="username" placeholder="Username" value="teacher1">
+        <input type="password" id="password" placeholder="Password" value="teacher123">
+        
+        <button onclick="login()">Login</button>
+        
+        <div class="credentials">
+            <strong>Demo Credentials:</strong><br>
+            👨‍🏫 Teacher: teacher1 / teacher123<br>
+            👨‍🎓 Student: student1 / student123<br>
+            👑 Admin: admin / admin123
+        </div>
+    </div>
+    
+    <!-- Teacher Dashboard -->
+    <div id="teacherDashboard" class="container dashboard">
+        <div class="welcome">
+            <h2>👨‍🏫 Teacher Dashboard</h2>
+            <p id="teacherWelcome">Welcome, Teacher!</p>
+        </div>
+        
+        <h3>Your Classes</h3>
+        <button onclick="alert('CS101 - Programming')">CS101 - Programming</button>
+        <button onclick="alert('CS102 - Data Structures')">CS102 - Data Structures</button>
+        <button onclick="alert('CS201 - Algorithms')">CS201 - Algorithms</button>
+        
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+    
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="container dashboard">
+        <div class="welcome">
+            <h2>👨‍🎓 Student Dashboard</h2>
+            <p id="studentWelcome">Welcome, Student!</p>
+        </div>
+        
+        <h3>Mark Attendance</h3>
+        <button onclick="alert('Scanning QR code...')">📷 Scan QR Code</button>
+        
+        <h3>Recent Attendance</h3>
+        <p>✅ CS101 - Present (Jan 15, 2024)</p>
+        <p>✅ CS102 - Present (Jan 14, 2024)</p>
+        
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+    
+    <script>
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+            
+            // Hide any previous error
+            errorDiv.style.display = 'none';
+            
+            // Check credentials
+            if (username === 'teacher1' && password === 'teacher123') {
+                // Show teacher dashboard
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('teacherDashboard').classList.add('active');
+                document.getElementById('teacherWelcome').innerHTML = 'Welcome, John Teacher!';
+            }
+            else if (username === 'student1' && password === 'student123') {
+                // Show student dashboard
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('studentDashboard').classList.add('active');
+                document.getElementById('studentWelcome').innerHTML = 'Welcome, Jane Student!';
+            }
+            else if (username === 'admin' && password === 'admin123') {
+                alert('Admin login successful!');
+            }
+            else {
+                // Show error
+                errorDiv.innerHTML = 'Invalid username or password';
+                errorDiv.style.display = 'block';
+            }
+        }
+        
+        function logout() {
+            // Hide all dashboards
+            document.getElementById('teacherDashboard').classList.remove('active');
+            document.getElementById('studentDashboard').classList.remove('active');
+            
+            // Show login page
+            document.getElementById('loginPage').style.display = 'block';
+            
+            // Clear any error
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+        
+        // Allow Enter key to login
+        document.getElementById('username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+        
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+    </script>
+</body>
+</html>
